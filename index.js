@@ -4,6 +4,10 @@ const sharp = require('sharp');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.get('/health', (req, res) => {
+  res.status(200).send('OK');
+});
+
 app.get('/convert', async (req, res) => {
   const { url, width, height } = req.query;
 
