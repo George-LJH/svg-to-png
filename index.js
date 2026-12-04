@@ -170,7 +170,7 @@ app.get('/convert', async (req, res) => {
     });
 
     if (width || height) {
-      transformer = transformer.resize(width, height);
+      transformer = transformer.resize(width, height, { fit: 'fill' });
     }
 
     const pngBuffer = await transformer.png().toBuffer();
